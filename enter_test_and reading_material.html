@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tester Panel</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div id="nav-placeholder"></div>
+
+    <div class="container">
+        <h2>Upload Reading Material</h2>
+        <textarea id="reading-material" placeholder="Enter reading material..."></textarea>
+        <button onclick="uploadReading()">Save Reading Material</button>
+
+        <h2>Upload Test Questions</h2>
+        <textarea id="test-questions" placeholder="Enter test questions..."></textarea>
+        <input type="number" id="test-timer" placeholder="Enter test duration (seconds)">
+        <button onclick="uploadTest()">Save Test & Timer</button>
+    </div>
+
+    <script>
+        // Load the navigation bar
+        fetch("nav.html").then(res => res.text()).then(data => {
+            document.getElementById("nav-placeholder").innerHTML = data;
+        });
+
+        // Function to store reading material
+        function uploadReading() {
+            const readingText = document.getElementById("reading-material").value;
+            if (readingText.trim() === "") {
+                alert("Please enter some reading material.");
+                return;
+            }
+            localStorage.setItem("readingMaterial", readingText);
+            alert("Reading material saved!");
+        }
+
+        // Function to store test questions and timer
+        function uploadTest() {
+            const testText = document.getElementById("test-questions").value;
+            const testDuration = parseInt(document.getElementById("test-timer").value) || 60;
+            
+            if (testText.trim() === "") {
+                alert("Please enter test questions.");
+                return;
+            }
+
+            localStorage.setItem("testQuestions", testText);
+            localStorage.setItem("testTimer", testDuration);
+            alert("Test questions and timer saved!");
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reading Material</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div id="nav-placeholder"></div>
+
+    <div class="container">
+        <h2>Reading Material</h2>
+        <p id="reading-display">Loading...</p> <!-- Default message while data loads -->
+        <button onclick="confirmReading()">Confirm Reading Completion</button>
+        <a href="test.html">test</a>
+    </div>
+
+    <script>
+        // Load the navigation bar
+        fetch("nav.html").then(res => res.text()).then(data => {
+            document.getElementById("nav-placeholder").innerHTML = data;
+        });
+
+        // Retrieve stored reading material and display it
+        function loadReading() {
+            const readingData = localStorage.getItem("readingMaterial");
+            document.getElementById("reading-display").textContent = readingData ? readingData : "No reading uploaded.";
+        }
+
+        function confirmReading() {
+            localStorage.setItem("completedReading", "done");
+            alert("Reading confirmed! You can now take the test.");
+        }
+
+        // Run function on page load
+        window.onload = loadReading;
+    </script>
+
+</body>
+</html>

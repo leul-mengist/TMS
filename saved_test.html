@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Material</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div id="nav-placeholder"></div>
+
+    <div class="container">
+        <h2>Uploaded Test</h2>
+        <textarea id="test-input" placeholder="Enter test questions..."></textarea>
+        <button onclick="saveTest()">Save Test</button>
+        <p id="test-display">Loading...</p>
+    </div>
+
+    <script>
+        // Function to retrieve and display test
+        function loadTest() {
+            const testData = localStorage.getItem("uploadedTest");
+            document.getElementById("test-display").textContent = testData ? testData : "No test uploaded.";
+        }
+
+        // Function to save test permanently
+        function saveTest() {
+            const newTestData = document.getElementById("test-input").value;
+            if (newTestData.trim() !== "") {
+                localStorage.setItem("uploadedTest", newTestData);
+                loadTest();
+            } else {
+                alert("Please enter valid test questions before saving.");
+            }
+        }
+
+        // Load test on page load
+        window.onload = loadTest;
+    </script>
+
+</body>
+</html>

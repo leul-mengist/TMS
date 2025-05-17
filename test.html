@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Material</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div id="nav-placeholder"></div>
+
+    <div class="container">
+        <h2>Test Questions</h2>
+        <p id="test-display">Loading...</p> <!-- Default message while data loads -->
+        <h3>Time Remaining: <span id="timer">N/A</span></h3>
+
+        <textarea id="student-answers" placeholder="Enter your answers..."></textarea>
+        <button onclick="submitAnswers()">Submit Answers</button>
+    </div>
+
+    <script>
+        // Load the navigation bar
+        fetch("nav.html").then(res => res.text()).then(data => {
+            document.getElementById("nav-placeholder").innerHTML = data;
+        });
+
+        // Function to retrieve and display test questions
+        function loadTestMaterial() {
+            const testData = localStorage.getItem("testQuestions");
+            document.getElementById("test-display").textContent = testData ? testData : "No test uploaded.";
+        }
+
+        function submitAnswers() {
+            if (!localStorage.getItem("completedReading")) {
+                alert("You must complete reading first!");
+                return;
+            }
+
+            localStorage.setItem("studentAnswers", document.getElementById("student-answers").value);
+            clearInterval(countdown);
+            alert("Answers submitted!");
+        }
+
+        function startTimer() {
+            let timeLeft = parseInt(localStorage.getItem("testTimer")) || 0;
+            if (timeLeft > 0) {
+                countdown = setInterval(() => {
+                    timeLeft--;
+                    document.getElementById("timer").textContent = `${timeLeft}s`;
+
+                    if (timeLeft <= 0) {
+                        clearInterval(countdown);
+                        alert("Time is up! Please submit your answers.");
+                    }
+                }, 1000);
+            }
+        }
+
+        // Load test material on page load
+        window.onload = () => {
+            loadTestMaterial();
+            if (localStorage.getItem("completedReading")) startTimer();
+        };
+    </script>
+
+</body>
+</html>

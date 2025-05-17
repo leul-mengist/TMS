@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Material</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div id="nav-placeholder"></div>
+
+    <div class="container">
+        <h2>Student Answers</h2>
+        <p id="studentAnswers-display">Loading...</p>
+    </div>
+
+    <script>
+        // Function to retrieve and display student answers
+        function loadStudentAnswers() {
+            const studentAnswersData = localStorage.getItem("studentAnswers");
+            document.getElementById("studentAnswers-display").textContent = studentAnswersData ? studentAnswersData : "No test uploaded.";
+        }
+
+        // Load student answers on page load
+        window.onload = loadStudentAnswers;
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reading Material</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div id="nav-placeholder"></div>
+
+    <div class="container">
+        <h2>Reading Material</h2>
+        <textarea id="reading-input" placeholder="Enter reading material..."></textarea>
+        <button onclick="saveReadingMaterial()">Save Material</button>
+        <p id="reading-display">Loading...</p>
+    </div>
+
+    <script>
+        // Function to retrieve and display reading material
+        function loadReadingMaterial() {
+            const readingData = localStorage.getItem("readingMaterial");
+            document.getElementById("reading-display").textContent = readingData ? readingData : "No reading material uploaded.";
+        }
+
+        // Function to save reading material permanently
+        function saveReadingMaterial() {
+            const newReadingData = document.getElementById("reading-input").value;
+            if (newReadingData.trim() !== "") {
+                localStorage.setItem("readingMaterial", newReadingData);
+                loadReadingMaterial();
+            } else {
+                alert("Please enter valid reading material before saving.");
+            }
+        }
+
+        // Load reading material on page load
+        window.onload = loadReadingMaterial;
+    </script>
+
+</body>
+</html>
